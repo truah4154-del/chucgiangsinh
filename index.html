@@ -294,3 +294,612 @@ footer {
 <body>
 
 <div class="sky"></div>
+<div class="mountains"></div>
+
+<button id="musicButton" onclick="toggleMusic()">🔇 Âm thanh: off</button>
+
+<div id="entry">
+    <div class="entry-card">
+        <h1>🎄 Merry Christmas 🎄</h1>
+        <p>Chào mừng đến với khu vườn Giáng Sinh</p>
+        <p>Sủa cái tên.</p>
+        <input id="visitorName" placeholder="Nhập tên của bạn..." maxlength="35">
+        <button onclick="enterPage()">Bước vào khu vườn ✨</button>
+    </div>
+</div>
+
+<header>
+    <h1>🎄 Christmas Wishes 2026 🎄</h1>
+    <div class="subtitle">Một mùa Giáng Sinh an lành và ấm áp hoặc dâu</div>
+</header>
+
+<div id="countdown">Đang tính thời gian...</div>
+
+<div class="scene">
+    <div class="tree-area" id="treeArea">
+    <div class="top-star">★</div>
+
+    <svg class="tree-art" viewBox="0 0 310 390"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+            <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0b8754"/>
+                <stop offset="52%" stop-color="#075b3b"/>
+                <stop offset="100%" stop-color="#023522"/>
+            </linearGradient>
+        </defs>
+
+        <path d="M155 18 C143 57 132 79 108 103
+        Q126 104 140 91 Q130 119 99 139
+        Q119 143 135 128 Q116 163 72 184
+        Q99 190 127 169 Q105 208 48 230
+        Q82 239 121 214 Q99 256 29 281
+        Q67 293 118 264 Q96 308 12 333
+        Q66 350 139 307 Q144 347 155 380
+        Q166 347 171 307 Q244 350 298 333
+        Q214 308 192 264 Q243 293 281 281
+        Q211 256 189 214 Q228 239 262 230
+        Q205 208 183 169 Q211 190 238 184
+        Q194 163 175 128 Q191 143 211 139
+        Q180 119 170 91 Q184 104 202 103
+        Q168 57 155 18Z"
+        fill="url(#leaf)"/>
+
+        <g fill="none" stroke="white"
+           stroke-width="8" stroke-linecap="round">
+            <path d="M126 91 Q155 120 184 91"/>
+            <path d="M91 165 Q155 207 219 165"/>
+            <path d="M53 235 Q155 281 257 235"/>
+            <path d="M25 300 Q155 350 285 300"/>
+        </g>
+
+        <g fill="none" stroke="#f5c52d"
+           stroke-width="3" stroke-dasharray="2 6">
+            <path d="M119 105 Q155 139 191 105"/>
+            <path d="M83 180 Q155 224 227 180"/>
+            <path d="M47 250 Q155 302 263 250"/>
+            <path d="M20 315 Q155 365 290 315"/>
+        </g>
+    </svg>
+
+    <div class="trunk"></div>
+</div>
+    <div class="gifts" id="gifts"></div>
+</div>
+
+<div class="controls">
+    <h2>✨ Hãy trang trí cây thông ✨</h2>
+    <p id="welcome"></p>
+
+    <input id="wishName" placeholder="Tên người gửi lời chúc" maxlength="35">
+
+    <select id="decorationType">
+        <option value="🔴">🔴 Quả châu</option>
+        <option value="🧦">🧦 tất giáng sinh</option>
+        <option value="⭐">⭐ Ngôi sao</option>
+        <option value="🎁">🎁 Hộp quà</option>
+    </select>
+
+    <textarea id="wishText" placeholder="Viết lời chúc Giáng Sinh của bạn..."></textarea>
+
+    <button onclick="addWish()">Lời chúc và món trang trí🎄</button>
+
+    <p id="status"></p>
+</div>
+
+<div id="reveal">
+    <div class="reveal-card">
+        <h2>🎄 Merry Christmas! 🎄</h2>
+        <div id="revealWish"></div>
+        <button onclick="nextWish()">Lời chúc tiếp theo ✨</button>
+        <button onclick="closeReveal()">Đóng</button>
+    </div>
+</div>
+
+<footer>Made with Christmas magic ✨ | 2026</footer>
+
+<script>
+function createSnow() {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = Math.random() > 0.5 ? "❄" : "•";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (8 + Math.random() * 15) + "px";
+    snow.style.opacity = Math.random();
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 14000);
+}
+setInterval(createSnow, 180);
+
+const christmasTime = new Date("2026-12-24T21:00:00+07:00").getTime();
+
+function updateCountdown() {
+    const now = Date.now();
+    const distance = christmasTime - now;
+
+    if (distance <= 0) {
+        document.getElementById("countdown").textContent =
+            "🎄 Đã đến thời khắc Giáng Sinh! 🎄";
+        revealAllWishes();
+        return;
+    }
+
+    const days = Math.floor(distance / 86400000);
+    const hours = Math.floor((distance % 86400000) / 3600000);
+    const minutes = Math.floor((distance % 3600000) / 60000);
+    const seconds = Math.floor((distance % 60000) / 1000);
+
+    document.getElementById("countdown").textContent =
+        `⏳ Còn ${days} ngày ${hours} giờ ${minutes} phút ${seconds} giây đến Giáng Sinh`;
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+let audioCtx = null;
+let masterGain = null;
+let musicPlaying = false;
+let schedulerTimer = null;
+let currentStep = 0;
+let nextNoteTime = 0;
+
+const N = {
+    C2: 65.41, G2: 98.00, A2: 110.00, B2: 123.47,
+    C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
+    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+    C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00
+};
+
+const STEP_TIME = 60 / 140 / 2;
+
+const SCORE = [
+    { lead: N.E4, dur: 1, strings: [N.C4, N.E4, N.G4], bass: N.C3, bell: 2 },
+    { bell: 1 },
+    { lead: N.E4, dur: 1, bell: 2 },
+    { bell: 1 },
+    { lead: N.E4, dur: 2, brass: [N.E4, N.G4], bass: N.G2, bell: 2 },
+    { bell: 1 },
+    { bell: 2 },
+    { bell: 1 },
+
+    { lead: N.E4, dur: 1, strings: [N.C4, N.E4, N.G4], bass: N.C3, bell: 2 },
+    { bell: 1 },
+    { lead: N.E4, dur: 1, bell: 2 },
+    { bell: 1 },
+    { lead: N.E4, dur: 2, brass: [N.E4, N.G4], bass: N.G2, bell: 2 },
+    { bell: 1 },
+    { bell: 2 },
+    { bell: 1 },
+
+    { lead: N.E4, dur: 1, strings: [N.C4, N.E4, N.G4], bass: N.C3, bell: 2 },
+    { bell: 1 },
+    { lead: N.G4, dur: 1, bell: 2 },
+    { bell: 1 },
+    { lead: N.C4, dur: 1.5, strings: [N.B3, N.D4, N.G4], bass: N.G2, bell: 2 },
+    { bell: 1 },
+    { bell: 2 },
+    { lead: N.D4, dur: 0.5, bell: 1 },
+
+    { lead: N.E4, dur: 4, strings: [N.C4, N.E4, N.G4, N.C5], brass: [N.C4, N.E4, N.G4], bass: N.C3, bell: 2 },
+    { bell: 1 },
+    { bell: 2 },
+    { bell: 1 },
+    { bass: N.G2, bell: 2 },
+    { bell: 1 },
+    { bass: N.B2, bell: 2 },
+    { bell: 1 },
+
+    { lead: N.F4, dur: 1, strings: [N.C4, N.F4, N.A4], bass: N.F2, bell: 2 },
+    { bell: 1 },
+    { lead: N.F4, dur: 1, bell: 2 },
+    { bell: 1 },
+    { lead: N.F4, dur: 1.5, brass: [N.F4, N.A4], bass: N.C3, bell: 2 },
+    { bell: 1 },
+    { bell: 2 },
+    { lead: N.F4, dur: 0.5, bell: 1 },
+
+    { lead: N.F4, dur: 1, strings: [N.C4, N.E4, N.G4], bass: N.C3, bell: 2 },
+    { bell: 1 },
+    { lead: N.E4, dur: 1, bell: 2 },
+    { bell: 1 },
+    { lead: N.E4, dur: 1, bass: N.G2, bell: 2 },
+    { bell: 1 },
+    { lead: N.E4, dur: 0.5, bell: 2 },
+    { lead: N.E4, dur: 0.5, bell: 1 },
+
+    { lead: N.E4, dur: 1, strings: [N.C4, N.D4, N.A4], bass: N.D3, bell: 2 },
+    { bell: 1 },
+    { lead: N.D4, dur: 1, bell: 2 },
+    { bell: 1 },
+    { lead: N.D4, dur: 1, strings: [N.B3, N.D4, N.G4], bass: N.G2, bell: 2 },
+    { bell: 1 },
+    { lead: N.E4, dur: 1, bell: 2 },
+    { bell: 1 },
+
+    { lead: N.D4, dur: 2, strings: [N.B3, N.D4, N.G4], brass: [N.D4, N.G4], bass: N.G2, bell: 2 },
+    { bell: 1 },
+    { bell: 2 },
+    { bell: 1 },
+    { lead: N.G4, dur: 2, brass: [N.D4, N.F4, N.B4], bass: N.D3, bell: 2 },
+    { bell: 1 },
+    { bass: N.B2, bell: 2 },
+    { bell: 1 }
+];
+
+let noiseBuffer = null;
+function getNoiseBuffer() {
+    if (!noiseBuffer && audioCtx) {
+        const bufferSize = audioCtx.sampleRate * 0.5;
+        noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+            data[i] = Math.random() * 2 - 1;
+        }
+    }
+    return noiseBuffer;
+}
+
+function playLead(freq, time, durationSteps) {
+    const dur = durationSteps * STEP_TIME;
+
+    const oscBell = audioCtx.createOscillator();
+    const oscHarm = audioCtx.createOscillator();
+    const gainBell = audioCtx.createGain();
+
+    oscBell.type = "sine";
+    oscBell.frequency.setValueAtTime(freq * 2, time);
+
+    oscHarm.type = "triangle";
+    oscHarm.frequency.setValueAtTime(freq * 4, time);
+
+    gainBell.gain.setValueAtTime(0.001, time);
+    gainBell.gain.linearRampToValueAtTime(0.14, time + 0.015);
+    gainBell.gain.exponentialRampToValueAtTime(0.0008, time + dur + 0.45);
+
+    oscBell.connect(gainBell);
+    oscHarm.connect(gainBell);
+    gainBell.connect(masterGain);
+
+    oscBell.start(time);
+    oscHarm.start(time);
+    oscBell.stop(time + dur + 0.5);
+    oscHarm.stop(time + dur + 0.5);
+
+    const oscFlute = audioCtx.createOscillator();
+    const filter = audioCtx.createBiquadFilter();
+    const gainFlute = audioCtx.createGain();
+
+    oscFlute.type = "triangle";
+    oscFlute.frequency.setValueAtTime(freq, time);
+
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(1800, time);
+
+    gainFlute.gain.setValueAtTime(0.001, time);
+    gainFlute.gain.linearRampToValueAtTime(0.16, time + 0.05);
+    gainFlute.gain.setValueAtTime(0.14, time + dur * 0.8);
+    gainFlute.gain.exponentialRampToValueAtTime(0.001, time + dur + 0.15);
+
+    oscFlute.connect(filter);
+    filter.connect(gainFlute);
+    gainFlute.connect(masterGain);
+
+    oscFlute.start(time);
+    oscFlute.stop(time + dur + 0.2);
+}
+
+function playStrings(freqs, time, dur) {
+    freqs.forEach(freq => {
+        [-5, 5].forEach(detune => {
+            const osc = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(freq, time);
+            osc.detune.setValueAtTime(detune, time);
+
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(1100, time);
+
+            gain.gain.setValueAtTime(0.001, time);
+            gain.gain.linearRampToValueAtTime(0.032, time + 0.18);
+            gain.gain.setValueAtTime(0.028, time + dur - 0.15);
+            gain.gain.exponentialRampToValueAtTime(0.0008, time + dur + 0.2);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(masterGain);
+
+            osc.start(time);
+            osc.stop(time + dur + 0.25);
+        });
+    });
+}
+
+function playBrass(freqs, time, dur) {
+    freqs.forEach(freq => {
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(freq, time);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(400, time);
+        filter.frequency.exponentialRampToValueAtTime(1500, time + 0.12);
+        filter.frequency.exponentialRampToValueAtTime(600, time + dur);
+
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.055, time + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + dur + 0.15);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+
+        osc.start(time);
+        osc.stop(time + dur + 0.2);
+    });
+}
+
+function playBass(freq, time) {
+    const osc = audioCtx.createOscillator();
+    const filter = audioCtx.createBiquadFilter();
+    const gain = audioCtx.createGain();
+
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, time);
+
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(320, time);
+
+    gain.gain.setValueAtTime(0.001, time);
+    gain.gain.linearRampToValueAtTime(0.22, time + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.45);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(masterGain);
+
+    osc.start(time);
+    osc.stop(time + 0.5);
+}
+
+function playSleighBell(time, accent) {
+    const buffer = getNoiseBuffer();
+    if (!buffer) return;
+
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(6800, time);
+    filter.Q.setValueAtTime(4.5, time);
+
+    const gain = audioCtx.createGain();
+    const vol = accent === 2 ? 0.07 : 0.035;
+
+    gain.gain.setValueAtTime(0.001, time);
+    gain.gain.linearRampToValueAtTime(vol, time + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0005, time + 0.14);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(masterGain);
+
+    noise.start(time);
+    noise.stop(time + 0.16);
+}
+
+function scheduleStep(stepIndex, time) {
+    const step = SCORE[stepIndex];
+    if (step.lead) playLead(step.lead, time, step.dur || 1);
+    if (step.strings) playStrings(step.strings, time, STEP_TIME * 4);
+    if (step.brass) playBrass(step.brass, time, STEP_TIME * 2);
+    if (step.bass) playBass(step.bass, time);
+    if (step.bell) playSleighBell(time, step.bell);
+}
+
+function scheduler() {
+    while (nextNoteTime < audioCtx.currentTime + 0.15) {
+        scheduleStep(currentStep, nextNoteTime);
+        nextNoteTime += STEP_TIME;
+        currentStep = (currentStep + 1) % SCORE.length;
+    }
+}
+
+async function toggleMusic() {
+    const button = document.getElementById("musicButton");
+
+    if (!musicPlaying) {
+        try {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(0.75, audioCtx.currentTime);
+                masterGain.connect(audioCtx.destination);
+            }
+
+            if (audioCtx.state === "suspended") {
+                await audioCtx.resume();
+            }
+
+            currentStep = 0;
+            nextNoteTime = audioCtx.currentTime + 0.05;
+            schedulerTimer = setInterval(scheduler, 40);
+
+            musicPlaying = true;
+            button.textContent = "🔊 Âm thanh: on";
+        } catch (error) {
+            musicPlaying = false;
+            button.textContent = "🔇 Âm thanh: off";
+        }
+    } else {
+        clearInterval(schedulerTimer);
+        if (audioCtx && audioCtx.state === "running") {
+            await audioCtx.suspend();
+        }
+        musicPlaying = false;
+        button.textContent = "🔇 Âm thanh: off";
+    }
+}
+
+let currentName = "";
+
+function enterPage() {
+    const name = document.getElementById("visitorName").value.trim();
+
+    if (!name) {
+        alert("Bạn hãy nhập tên trước nhé!");
+        return;
+    }
+
+    currentName = name;
+    document.getElementById("wishName").value = name;
+    document.getElementById("welcome").textContent =
+        "Chào mừng " + name + " đến với khu vườn Giáng Sinh!";
+
+    document.getElementById("entry").classList.add("hidden");
+
+    if (!musicPlaying) toggleMusic();
+}
+
+let wishes = JSON.parse(localStorage.getItem("christmasWishes2026") || "[]");
+
+function saveWishes() {
+    localStorage.setItem("christmasWishes2026", JSON.stringify(wishes));
+}
+
+function addWish() {
+    const name = document.getElementById("wishName").value.trim();
+    const message = document.getElementById("wishText").value.trim();
+    const type = document.getElementById("decorationType").value;
+
+    if (!name || !message) {
+        alert("Nhập tên đi má!!!");
+        return;
+    }
+
+    const wish = {
+        name: name,
+        message: message,
+        type: type,
+        opened: false
+    };
+
+    wishes.push(wish);
+    saveWishes();
+
+    if (type === "🎁") {
+        const gift = document.createElement("span");
+        gift.className = "gift";
+        gift.textContent = "🎁";
+        gift.title = name;
+        gift.style.position = "relative";
+        gift.style.left = Math.random() * 20 - 10 + "px";
+        document.getElementById("gifts").appendChild(gift);
+    } else {
+        const ornament = document.createElement("span");
+        ornament.className = "decoration";
+        ornament.textContent = type;
+        ornament.title = name;
+
+        const y = 100 + Math.random() * 260;
+        const maxWidth = 145 * (1 - (y - 50) / 400);
+        const x = 155 + (Math.random() * 2 - 1) * maxWidth;
+
+        ornament.style.left = x + "px";
+        ornament.style.top = y + "px";
+
+        document.getElementById("treeArea").appendChild(ornament);
+    }
+
+    const status = document.getElementById("status");
+    status.textContent = "✨ " + name + " đã gửi một món quà Giáng Sinh!";
+
+    document.getElementById("wishText").value = "";
+}
+
+function restoreDecorations() {
+    wishes.forEach(wish => {
+        if (wish.type === "🎁") {
+            const gift = document.createElement("span");
+            gift.className = "gift";
+            gift.textContent = "🎁";
+            gift.title = wish.name;
+            document.getElementById("gifts").appendChild(gift);
+        } else {
+            const ornament = document.createElement("span");
+            ornament.className = "decoration";
+            ornament.textContent = wish.type;
+            ornament.title = wish.name;
+
+            const y = 100 + Math.random() * 260;
+            const maxWidth = 145 * (1 - (y - 50) / 400);
+            const x = 155 + (Math.random() * 2 - 1) * maxWidth;
+
+            ornament.style.left = x + "px";
+            ornament.style.top = y + "px";
+            document.getElementById("treeArea").appendChild(ornament);
+        }
+    });
+}
+restoreDecorations();
+
+let unopened = [];
+let currentWishIndex = 0;
+
+function revealAllWishes() {
+    unopened = wishes
+        .map((wish, index) => ({ ...wish, originalIndex: index }))
+        .filter(wish => !wish.opened);
+
+    for (let i = unopened.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [unopened[i], unopened[j]] = [unopened[j], unopened[i]];
+    }
+
+    currentWishIndex = 0;
+
+    if (unopened.length > 0) {
+        document.getElementById("reveal").style.display = "flex";
+        showCurrentWish();
+    }
+}
+
+function showCurrentWish() {
+    if (currentWishIndex >= unopened.length) {
+        document.getElementById("revealWish").textContent =
+            "Bạn đã mở hết những lời chúc Giáng Sinh! 🎄";
+        return;
+    }
+
+    const wish = unopened[currentWishIndex];
+
+    document.getElementById("revealWish").textContent =
+        wish.type + " " + wish.name + " gửi lời chúc: " + wish.message;
+}
+
+function nextWish() {
+    if (currentWishIndex < unopened.length) {
+        wishes[unopened[currentWishIndex].originalIndex].opened = true;
+        saveWishes();
+    }
+
+    currentWishIndex++;
+    showCurrentWish();
+}
+
+function closeReveal() {
+    document.getElementById("reveal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
