@@ -113,11 +113,13 @@ h1 {
 
 .tree-art {
     position: absolute;
+    display: block;
     width: 310px;
     height: 390px;
     bottom: 20px;
     left: 0;
     overflow: visible;
+    z-index: 2;
     filter: drop-shadow(0 0 9px #087b4b);
 }
 
@@ -295,13 +297,16 @@ footer {
 <div class="sky"></div>
 <div class="mountains"></div>
 
-<button id="musicButton" onclick="toggleMusic()">🔊 Âm thanh: Bật</button>
+<button id="musicButton" onclick="toggleMusic()">🔊 Âm thanh: on</button>
+<audio id="christmasMusic" loop preload="auto">
+    <source src="https://zingmp3.vn/album/Jingle-Bells-Single-Abhinav-Gupta/BLBqoVrRBSL.html" type="audio/mpeg">
+</audio>
 
 <div id="entry">
     <div class="entry-card">
         <h1>🎄 Merry Christmas 🎄</h1>
-        <p>Chào mừng bạn đến với khu vườn Giáng Sinh 2026!</p>
-        <p>Hãy cho mình biết tên của bạn nhé.</p>
+        <p>Chào mừng đến với khu vườn Giáng Sinh</p>
+        <p>Sủa cái tên.</p>
         <input id="visitorName" placeholder="Nhập tên của bạn..." maxlength="35">
         <button onclick="enterPage()">Bước vào khu vườn ✨</button>
     </div>
@@ -316,9 +321,55 @@ footer {
 
 <div class="scene">
     <div class="tree-area" id="treeArea">
-        <div class="top-star">★</div>
-        <div class="trunk"></div>
-    </div>
+    <div class="top-star">★</div>
+
+    <!-- HÌNH CÂY THÔNG SVG -->
+    <svg class="tree-art" viewBox="0 0 310 390"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+            <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0b8754"/>
+                <stop offset="52%" stop-color="#075b3b"/>
+                <stop offset="100%" stop-color="#023522"/>
+            </linearGradient>
+        </defs>
+
+        <path d="M155 18 C143 57 132 79 108 103
+        Q126 104 140 91 Q130 119 99 139
+        Q119 143 135 128 Q116 163 72 184
+        Q99 190 127 169 Q105 208 48 230
+        Q82 239 121 214 Q99 256 29 281
+        Q67 293 118 264 Q96 308 12 333
+        Q66 350 139 307 Q144 347 155 380
+        Q166 347 171 307 Q244 350 298 333
+        Q214 308 192 264 Q243 293 281 281
+        Q211 256 189 214 Q228 239 262 230
+        Q205 208 183 169 Q211 190 238 184
+        Q194 163 175 128 Q191 143 211 139
+        Q180 119 170 91 Q184 104 202 103
+        Q168 57 155 18Z"
+        fill="url(#leaf)"/>
+
+        <g fill="none" stroke="white"
+           stroke-width="8" stroke-linecap="round">
+            <path d="M126 91 Q155 120 184 91"/>
+            <path d="M91 165 Q155 207 219 165"/>
+            <path d="M53 235 Q155 281 257 235"/>
+            <path d="M25 300 Q155 350 285 300"/>
+        </g>
+
+        <g fill="none" stroke="#f5c52d"
+           stroke-width="3" stroke-dasharray="2 6">
+            <path d="M119 105 Q155 139 191 105"/>
+            <path d="M83 180 Q155 224 227 180"/>
+            <path d="M47 250 Q155 302 263 250"/>
+            <path d="M20 315 Q155 365 290 315"/>
+        </g>
+    </svg>
+
+    <div class="trunk"></div>
+</div>
     <div class="gifts" id="gifts"></div>
 </div>
 
@@ -394,80 +445,28 @@ setInterval(updateCountdown, 1000);
 updateCountdown();
 
 
-let audioContext = null;
+const music = document.getElementById("christmasMusic");
 let musicPlaying = false;
-let musicTimer = null;
-
-const melody = [
-    [659, 0.25], [659, 0.25], [659, 0.5],
-    [659, 0.25], [659, 0.25], [659, 0.5],
-    [659, 0.25], [784, 0.25], [523, 0.25],
-    [587, 0.25], [659, 0.75],
-    [698, 0.25], [698, 0.25], [698, 0.25],
-    [698, 0.25], [698, 0.25], [659, 0.25],
-    [659, 0.25], [659, 0.25], [587, 0.25],
-    [587, 0.25], [659, 0.25], [587, 0.5],
-    [784, 0.5]
-];
-
-function playNote(frequency, duration) {
-    if (!audioContext || !musicPlaying) return;
-
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    oscillator.type = "triangle";
-    oscillator.frequency.value = frequency;
-
-    gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(
-        0.12, audioContext.currentTime + 0.02
-    );
-    gain.gain.exponentialRampToValueAtTime(
-        0.0001, audioContext.currentTime + duration
-    );
-
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime + duration + 0.03);
-}
-
-function playMelody() {
-    if (!musicPlaying) return;
-
-    let delay = 0;
-
-    melody.forEach(([frequency, duration]) => {
-        setTimeout(() => {
-            if (musicPlaying) playNote(frequency, duration * 0.9);
-        }, delay * 1000);
-
-        delay += duration;
-    });
-
-    musicTimer = setTimeout(playMelody, delay * 1000 + 150);
-}
 
 async function toggleMusic() {
-    if (!audioContext) {
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    }
+    const button = document.getElementById("musicButton");
 
-    await audioContext.resume();
-
-    musicPlaying = !musicPlaying;
-
-    if (musicPlaying) {
-        playMelody();
-        document.getElementById("musicButton").textContent = "🔊 Âm thanh: Bật";
+    if (!musicPlaying) {
+        try {
+            await music.play();
+            musicPlaying = true;
+            button.textContent = "🔊 Âm thanh: on";
+        } catch (error) {
+            musicPlaying = false;
+            button.textContent = "🔇 Âm thanh: off";
+            alert("Không phát được nhạc. Hãy kiểm tra lại link MP3 nhé!");
+        }
     } else {
-        clearTimeout(musicTimer);
-        document.getElementById("musicButton").textContent = "🔇 Âm thanh: Tắt";
+        music.pause();
+        musicPlaying = false;
+        button.textContent = "🔇 Âm thanh: off";
     }
 }
-
 
 let currentName = "";
 
