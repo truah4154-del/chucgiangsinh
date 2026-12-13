@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -6,7 +7,9 @@
 <title>Christmas Wishes 2026</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -39,8 +42,7 @@ body {
     width: 100%;
     height: 180px;
     background: #dcecf0;
-    clip-path: polygon(0 55%, 15% 20%, 30% 60%, 48% 15%,
-    65% 58%, 82% 22%, 100% 60%, 100% 100%, 0 100%);
+    clip-path: polygon(0 55%, 15% 20%, 30% 60%, 48% 15%, 65% 58%, 82% 22%, 100% 60%, 100% 100%, 0 100%);
     z-index: 0;
 }
 
@@ -61,7 +63,9 @@ body {
 }
 
 @keyframes fall {
-    to { transform: translateY(110vh) rotate(360deg); }
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
 }
 
 header {
@@ -77,7 +81,9 @@ h1 {
     margin-bottom: 8px;
 }
 
-.subtitle { color: #d6e9e9; }
+.subtitle {
+    color: #d6e9e9;
+}
 
 #countdown {
     position: relative;
@@ -129,9 +135,7 @@ h1 {
     transform: translateX(-50%);
     width: 40px;
     height: 65px;
-    background: linear-gradient(
-        90deg, #60351c, #a66a36, #60351c
-    );
+    background: linear-gradient(90deg, #60351c, #a66a36, #60351c);
     border-radius: 5px 5px 8px 8px;
     z-index: 1;
 }
@@ -147,11 +151,26 @@ h1 {
 }
 
 @keyframes starGlow {
-    0% { color: #ffe45c; text-shadow: 0 0 10px gold; }
-    25% { color: #ff7be5; text-shadow: 0 0 25px pink; }
-    50% { color: #70eaff; text-shadow: 0 0 25px cyan; }
-    75% { color: #a7ff83; text-shadow: 0 0 25px lime; }
-    100% { color: white; text-shadow: 0 0 30px white; }
+    0% {
+        color: #ffe45c;
+        text-shadow: 0 0 10px gold;
+    }
+    25% {
+        color: #ff7be5;
+        text-shadow: 0 0 25px pink;
+    }
+    50% {
+        color: #70eaff;
+        text-shadow: 0 0 25px cyan;
+    }
+    75% {
+        color: #a7ff83;
+        text-shadow: 0 0 25px lime;
+    }
+    100% {
+        color: white;
+        text-shadow: 0 0 30px white;
+    }
 }
 
 .decoration {
@@ -187,8 +206,14 @@ h1 {
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translate(-50%,-50%) scale(0); }
-    to { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+    from {
+        opacity: 0;
+        transform: translate(-50%,-50%) scale(0);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%,-50%) scale(1);
+    }
 }
 
 .gifts {
@@ -248,7 +273,14 @@ button {
     margin: 5px;
 }
 
-button:hover { background: #e04a54; }
+button:hover {
+    background: #e04a54;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
 
 input, select, textarea {
     width: 100%;
@@ -258,7 +290,10 @@ input, select, textarea {
     color: #172b2a;
 }
 
-textarea { resize: vertical; min-height: 85px; }
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
 
 #musicButton {
     position: fixed;
@@ -290,8 +325,15 @@ textarea { resize: vertical; min-height: 85px; }
     box-shadow: 0 0 35px #e6c45a;
 }
 
-.reveal-card h2 { color: #ffe69a; }
-#revealWish { font-size: 21px; line-height: 1.6; }
+.reveal-card h2 {
+    color: #ffe69a;
+}
+
+#revealWish {
+    font-size: 21px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
 
 #entry {
     position: fixed;
@@ -312,7 +354,9 @@ textarea { resize: vertical; min-height: 85px; }
     background: #102d38;
 }
 
-.hidden { display: none !important; }
+.hidden {
+    display: none !important;
+}
 
 footer {
     position: relative;
@@ -334,7 +378,7 @@ footer {
     <div class="entry-card">
         <h1>🎄 Merry Christmas 🎄</h1>
         <p>Chào mừng đến với khu vườn Giáng Sinh</p>
-        <p>Sủa cái tên.</p>
+        <p>Nhập tên của bạn.</p>
         <input id="visitorName" placeholder="Nhập tên của bạn..." maxlength="35">
         <button onclick="enterPage()">Bước vào khu vườn ✨</button>
     </div>
@@ -342,61 +386,58 @@ footer {
 
 <header>
     <h1>🎄 Christmas Wishes 2026 🎄</h1>
-    <div class="subtitle">Một mùa Giáng Sinh an lành và ấm áp hoặc dâu</div>
+    <div class="subtitle">Một mùa Giáng Sinh an lành và ấm áp</div>
 </header>
 
 <div id="countdown">Đang tính thời gian...</div>
 
 <div class="scene">
     <div class="tree-area" id="treeArea">
-    <div class="top-star">★</div>
+        <div class="top-star">★</div>
 
-    <svg class="tree-art" viewBox="0 0 310 390"
-         xmlns="http://www.w3.org/2000/svg">
+        <svg class="tree-art" viewBox="0 0 310 390" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0b8754"/>
+                    <stop offset="52%" stop-color="#075b3b"/>
+                    <stop offset="100%" stop-color="#023522"/>
+                </linearGradient>
+            </defs>
 
-        <defs>
-            <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#0b8754"/>
-                <stop offset="52%" stop-color="#075b3b"/>
-                <stop offset="100%" stop-color="#023522"/>
-            </linearGradient>
-        </defs>
+            <path d="M155 18 C143 57 132 79 108 103
+            Q126 104 140 91 Q130 119 99 139
+            Q119 143 135 128 Q116 163 72 184
+            Q99 190 127 169 Q105 208 48 230
+            Q82 239 121 214 Q99 256 29 281
+            Q67 293 118 264 Q96 308 12 333
+            Q66 350 139 307 Q144 347 155 380
+            Q166 347 171 307 Q244 350 298 333
+            Q214 308 192 264 Q243 293 281 281
+            Q211 256 189 214 Q228 239 262 230
+            Q205 208 183 169 Q211 190 238 184
+            Q194 163 175 128 Q191 143 211 139
+            Q180 119 170 91 Q184 104 202 103
+            Q168 57 155 18Z"
+            fill="url(#leaf)"/>
 
-        <path d="M155 18 C143 57 132 79 108 103
-        Q126 104 140 91 Q130 119 99 139
-        Q119 143 135 128 Q116 163 72 184
-        Q99 190 127 169 Q105 208 48 230
-        Q82 239 121 214 Q99 256 29 281
-        Q67 293 118 264 Q96 308 12 333
-        Q66 350 139 307 Q144 347 155 380
-        Q166 347 171 307 Q244 350 298 333
-        Q214 308 192 264 Q243 293 281 281
-        Q211 256 189 214 Q228 239 262 230
-        Q205 208 183 169 Q211 190 238 184
-        Q194 163 175 128 Q191 143 211 139
-        Q180 119 170 91 Q184 104 202 103
-        Q168 57 155 18Z"
-        fill="url(#leaf)"/>
+            <g fill="none" stroke="white" stroke-width="8" stroke-linecap="round">
+                <path d="M126 91 Q155 120 184 91"/>
+                <path d="M91 165 Q155 207 219 165"/>
+                <path d="M53 235 Q155 281 257 235"/>
+                <path d="M25 300 Q155 350 285 300"/>
+            </g>
 
-        <g fill="none" stroke="white"
-           stroke-width="8" stroke-linecap="round">
-            <path d="M126 91 Q155 120 184 91"/>
-            <path d="M91 165 Q155 207 219 165"/>
-            <path d="M53 235 Q155 281 257 235"/>
-            <path d="M25 300 Q155 350 285 300"/>
-        </g>
+            <g fill="none" stroke="#f5c52d" stroke-width="3" stroke-dasharray="2 6">
+                <path d="M119 105 Q155 139 191 105"/>
+                <path d="M83 180 Q155 224 227 180"/>
+                <path d="M47 250 Q155 302 263 250"/>
+                <path d="M20 315 Q155 365 290 315"/>
+            </g>
+        </svg>
 
-        <g fill="none" stroke="#f5c52d"
-           stroke-width="3" stroke-dasharray="2 6">
-            <path d="M119 105 Q155 139 191 105"/>
-            <path d="M83 180 Q155 224 227 180"/>
-            <path d="M47 250 Q155 302 263 250"/>
-            <path d="M20 315 Q155 365 290 315"/>
-        </g>
-    </svg>
+        <div class="trunk"></div>
+    </div>
 
-    <div class="trunk"></div>
-</div>
     <div class="gifts" id="gifts"></div>
 </div>
 
@@ -408,14 +449,14 @@ footer {
 
     <select id="decorationType">
         <option value="🔴">🔴 Quả châu</option>
-        <option value="🧦">🧦 tất giáng sinh</option>
+        <option value="🧦">🧦 Tất Giáng Sinh</option>
         <option value="⭐">⭐ Ngôi sao</option>
         <option value="🎁">🎁 Hộp quà</option>
     </select>
 
     <textarea id="wishText" placeholder="Viết lời chúc Giáng Sinh của bạn..."></textarea>
 
-    <button onclick="addWish()">Lời chúc và món trang trí🎄</button>
+    <button id="sendButton" onclick="addWish()">Lời chúc và món trang trí 🎄</button>
 
     <p id="status"></p>
 </div>
@@ -431,19 +472,16 @@ footer {
 
 <footer>Made with Christmas magic ✨ | 2026</footer>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getDatabase, ref, push, onValue, update } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxacePuBgPPlmleYL8wpKGlioGZbx1gPaYQJg7CB_QTV5CFFUwhGzMsUJl62HpLuui4/exec";
 
-const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT.firebaseapp.com",
-    databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-    projectId: "YOUR_PROJECT",
-    storageBucket: "YOUR_PROJECT.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
-};
+const christmasTime = new Date("2026-12-24T21:00:00+07:00").getTime();
+
+let wishes = [];
+let hasTriggeredReveal = false;
+let unopened = [];
+let currentWishIndex = 0;
+let currentName = "";
 
 function createSnow() {
     const snow = document.createElement("div");
@@ -453,14 +491,87 @@ function createSnow() {
     snow.style.fontSize = (8 + Math.random() * 15) + "px";
     snow.style.opacity = Math.random();
     snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+
     document.body.appendChild(snow);
 
     setTimeout(() => snow.remove(), 14000);
 }
+
 setInterval(createSnow, 180);
 
-const christmasTime = new Date("2026-12-24T21:00:00+07:00").getTime();
-let hasTriggeredReveal = false;
+function loadWishes() {
+    return new Promise((resolve, reject) => {
+        const callbackName = "christmasCallback_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+        const script = document.createElement("script");
+        let finished = false;
+
+        const timeout = setTimeout(() => {
+            if (finished) return;
+
+            finished = true;
+            delete window[callbackName];
+            script.remove();
+            reject(new Error("Hết thời gian kết nối Google Sheets."));
+        }, 15000);
+
+        window[callbackName] = function(data) {
+            if (finished) return;
+
+            finished = true;
+            clearTimeout(timeout);
+            delete window[callbackName];
+            script.remove();
+
+            if (!data || !data.success) {
+                reject(new Error(data?.error || "Không tải được lời chúc."));
+                return;
+            }
+
+            wishes = (data.wishes || []).map(item => ({
+                id: item.id,
+                name: item.name,
+                message: item.message || "",
+                type: item.type,
+                opened: Boolean(item.opened),
+                x: item.x ?? 155,
+                y: item.y ?? 200,
+                giftOffset: item.giftOffset ?? 0
+            }));
+
+            renderAllDecorations(wishes);
+
+            if (Date.now() >= christmasTime && !hasTriggeredReveal) {
+                hasTriggeredReveal = true;
+                revealAllWishes();
+            }
+
+            resolve(data);
+        };
+
+        script.onerror = function() {
+            if (finished) return;
+
+            finished = true;
+            clearTimeout(timeout);
+            delete window[callbackName];
+            script.remove();
+            reject(new Error("Không thể kết nối Google Sheets."));
+        };
+
+        script.src = API_URL + "?callback=" + callbackName;
+        document.body.appendChild(script);
+    });
+}
+
+async function sendToSheet(data) {
+    const body = new URLSearchParams(data);
+
+    await fetch(API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: body
+    });
+}
 
 function updateCountdown() {
     const now = Date.now();
@@ -469,10 +580,13 @@ function updateCountdown() {
     if (distance <= 0) {
         document.getElementById("countdown").textContent =
             "🎄 Đã đến thời khắc Giáng Sinh! 🎄";
+
         if (!hasTriggeredReveal) {
-            hasTriggeredReveal = true;
-            revealAllWishes();
+            loadWishes().catch(error => {
+                document.getElementById("status").textContent = error.message;
+            });
         }
+
         return;
     }
 
@@ -484,6 +598,7 @@ function updateCountdown() {
     document.getElementById("countdown").textContent =
         `⏳ Còn ${days} ngày ${hours} giờ ${minutes} phút ${seconds} giây đến Giáng Sinh`;
 }
+
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
@@ -495,10 +610,31 @@ let currentStep = 0;
 let nextNoteTime = 0;
 
 const N = {
-    C2: 65.41, G2: 98.00, A2: 110.00, B2: 123.47,
-    C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
-    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
-    C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00
+    C2: 65.41,
+    F2: 87.31,
+    G2: 98.00,
+    A2: 110.00,
+    B2: 123.47,
+    C3: 130.81,
+    D3: 146.83,
+    E3: 164.81,
+    F3: 174.61,
+    G3: 196.00,
+    A3: 220.00,
+    B3: 246.94,
+    C4: 261.63,
+    D4: 293.66,
+    E4: 329.63,
+    F4: 349.23,
+    G4: 392.00,
+    A4: 440.00,
+    B4: 493.88,
+    C5: 523.25,
+    D5: 587.33,
+    E5: 659.25,
+    F5: 698.46,
+    G5: 783.99,
+    A5: 880.00
 };
 
 const STEP_TIME = 60 / 140 / 2;
@@ -571,22 +707,25 @@ const SCORE = [
     { bell: 1 },
     { bell: 2 },
     { bell: 1 },
-    { lead: N.G4, dur: 2, brass: [N.D4, N.F4, N.B4], bass: N.D3, bell: 2 },
+    { lead: N.G4, dur: 2, strings: [N.D4, N.G4, N.B4], brass: [N.D4, N.F4, N.B4], bass: N.D3, bell: 2 },
     { bell: 1 },
     { bass: N.B2, bell: 2 },
     { bell: 1 }
 ];
 
 let noiseBuffer = null;
+
 function getNoiseBuffer() {
     if (!noiseBuffer && audioCtx) {
         const bufferSize = audioCtx.sampleRate * 0.5;
         noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const data = noiseBuffer.getChannelData(0);
+
         for (let i = 0; i < bufferSize; i++) {
             data[i] = Math.random() * 2 - 1;
         }
     }
+
     return noiseBuffer;
 }
 
@@ -720,6 +859,7 @@ function playBass(freq, time) {
 
 function playSleighBell(time, accent) {
     const buffer = getNoiseBuffer();
+
     if (!buffer) return;
 
     const noise = audioCtx.createBufferSource();
@@ -747,6 +887,7 @@ function playSleighBell(time, accent) {
 
 function scheduleStep(stepIndex, time) {
     const step = SCORE[stepIndex];
+
     if (step.lead) playLead(step.lead, time, step.dur || 1);
     if (step.strings) playStrings(step.strings, time, STEP_TIME * 4);
     if (step.brass) playBrass(step.brass, time, STEP_TIME * 2);
@@ -791,17 +932,17 @@ async function toggleMusic() {
         }
     } else {
         clearInterval(schedulerTimer);
+
         if (audioCtx && audioCtx.state === "running") {
             await audioCtx.suspend();
         }
+
         musicPlaying = false;
         button.textContent = "🔇 Âm thanh: off";
     }
 }
 
 window.toggleMusic = toggleMusic;
-
-let currentName = "";
 
 function enterPage() {
     const name = document.getElementById("visitorName").value.trim();
@@ -818,16 +959,12 @@ function enterPage() {
 
     document.getElementById("entry").classList.add("hidden");
 
-    if (!musicPlaying) toggleMusic();
+    if (!musicPlaying) {
+        toggleMusic();
+    }
 }
 
 window.enterPage = enterPage;
-
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-const wishesRef = ref(db, "christmasWishes2026");
-
-let wishes = [];
 
 function generatePosition(type) {
     if (type === "🎁") {
@@ -837,10 +974,16 @@ function generatePosition(type) {
             giftOffset: Math.round(Math.random() * 20 - 10)
         };
     }
+
     const y = Math.round(105 + Math.random() * 245);
     const maxWidth = 135 * (1 - (y - 50) / 400);
     const x = Math.round(155 + (Math.random() * 2 - 1) * maxWidth);
-    return { x, y, giftOffset: 0 };
+
+    return {
+        x,
+        y,
+        giftOffset: 0
+    };
 }
 
 function createDecorationElement(wish) {
@@ -860,6 +1003,7 @@ function createDecorationElement(wish) {
 
         gift.appendChild(icon);
         gift.appendChild(tag);
+
         return gift;
     }
 
@@ -878,6 +1022,7 @@ function createDecorationElement(wish) {
 
     ornament.appendChild(icon);
     ornament.appendChild(tag);
+
     return ornament;
 }
 
@@ -897,61 +1042,73 @@ function renderAllDecorations(list) {
     });
 }
 
-onValue(wishesRef, (snapshot) => {
-    const data = snapshot.val() || {};
-    wishes = Object.entries(data).map(([id, item]) => ({
-        id,
-        name: item.name,
-        message: item.message,
-        type: item.type,
-        opened: Boolean(item.opened),
-        x: item.x ?? 155,
-        y: item.y ?? 200,
-        giftOffset: item.giftOffset ?? 0
-    }));
-    renderAllDecorations(wishes);
-});
-
 async function addWish() {
     const name = document.getElementById("wishName").value.trim();
     const message = document.getElementById("wishText").value.trim();
     const type = document.getElementById("decorationType").value;
+    const status = document.getElementById("status");
+    const sendButton = document.getElementById("sendButton");
 
     if (!name || !message) {
-        alert("Nhập tên đi má!!!");
+        alert("Bạn hãy nhập tên và lời chúc nhé!");
+        return;
+    }
+
+    if (name.length > 35 || message.length > 1000) {
+        alert("Tên tối đa 35 ký tự và lời chúc tối đa 1000 ký tự.");
         return;
     }
 
     const pos = generatePosition(type);
+    const previousCount = wishes.length;
+
+    const data = {
+        action: "add",
+        name: name,
+        message: message,
+        type: type,
+        opened: "false",
+        x: pos.x === null ? "" : pos.x,
+        y: pos.y === null ? "" : pos.y,
+        giftOffset: pos.giftOffset,
+        createdAt: Date.now()
+    };
+
+    sendButton.disabled = true;
+    status.textContent = "Đang gửi lời chúc...";
 
     try {
-        await push(wishesRef, {
-            name: name,
-            message: message,
-            type: type,
-            opened: false,
-            x: pos.x,
-            y: pos.y,
-            giftOffset: pos.giftOffset,
-            createdAt: Date.now()
-        });
+        await sendToSheet(data);
 
-        document.getElementById("status").textContent =
-            "✨ " + name + " đã gửi một món quà Giáng Sinh!";
         document.getElementById("wishText").value = "";
-    } catch (err) {
-        document.getElementById("status").textContent =
-            "Không gửi được lên máy chủ, hãy kiểm tra cấu hình Firebase.";
+        status.textContent = "Đã gửi yêu cầu. Đang đồng bộ dữ liệu...";
+
+        setTimeout(async () => {
+            try {
+                await loadWishes();
+
+                if (wishes.length > previousCount) {
+                    status.textContent = "✨ " + name + " đã gửi một món quà Giáng Sinh!";
+                } else {
+                    status.textContent = "Đã gửi yêu cầu. Nếu chưa thấy đồ trang trí, hãy tải lại trang sau ít giây.";
+                }
+            } catch (error) {
+                status.textContent = "Đã gửi yêu cầu nhưng chưa tải lại được dữ liệu.";
+            }
+
+            sendButton.disabled = false;
+        }, 2500);
+
+    } catch (error) {
+        status.textContent = "Không gửi được lời chúc. Hãy kiểm tra kết nối.";
+        sendButton.disabled = false;
     }
 }
 
 window.addWish = addWish;
 
-let unopened = [];
-let currentWishIndex = 0;
-
 function revealAllWishes() {
-    unopened = wishes.filter(wish => !wish.opened);
+    unopened = wishes.filter(wish => !wish.opened && wish.message);
 
     for (let i = unopened.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -986,13 +1143,24 @@ function showCurrentWish() {
 }
 
 async function nextWish() {
+    if (Date.now() < christmasTime) {
+        return;
+    }
+
     if (currentWishIndex < unopened.length) {
         const current = unopened[currentWishIndex];
+
         try {
-            await update(ref(db, `christmasWishes2026/${current.id}`), {
-                opened: true
+            await sendToSheet({
+                action: "markOpened",
+                id: current.id
             });
-        } catch (err) {}
+
+            current.opened = true;
+        } catch (error) {
+            document.getElementById("status").textContent =
+                "Không cập nhật được trạng thái lời chúc.";
+        }
     }
 
     currentWishIndex++;
@@ -1006,6 +1174,14 @@ function closeReveal() {
 }
 
 window.closeReveal = closeReveal;
+
+loadWishes().catch(error => {
+    document.getElementById("status").textContent = error.message;
+});
+
+setInterval(() => {
+    loadWishes().catch(() => {});
+}, 15000);
 </script>
 
 </body>
