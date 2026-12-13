@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Wishes 2026</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: white;
+    font-family: Georgia, serif;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 90%, #174b38 0%, transparent 55%),
+        linear-gradient(#06152c, #102c42 55%, #071c20);
+}
+
+.sky {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 15% 18%, #fff 1px, transparent 2px),
+        radial-gradient(circle at 80% 12%, #fff 1px, transparent 2px),
+        radial-gradient(circle at 60% 30%, #fff 1px, transparent 2px);
+    background-size: 130px 120px;
+    opacity: .7;
+    z-index: 0;
+}
+
+.mountains {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 180px;
+    background: #dcecf0;
+    clip-path: polygon(0 55%, 15% 20%, 30% 60%, 48% 15%,
+    65% 58%, 82% 22%, 100% 60%, 100% 100%, 0 100%);
+    z-index: 0;
+}
+
+.mountains::after {
+    content: "";
+    position: absolute;
+    inset: 50px 0 0;
+    background: #eaf5f6;
+}
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 10;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+header {
+    position: relative;
+    z-index: 2;
+    padding: 22px 10px 0;
+}
+
+h1 {
+    color: #ffe9a8;
+    text-shadow: 0 0 15px #ffc94d;
+    font-size: clamp(28px, 5vw, 48px);
+    margin-bottom: 8px;
+}
+
+.subtitle { color: #d6e9e9; }
+
+#countdown {
+    position: relative;
+    z-index: 2;
+    margin: 15px auto;
+    padding: 12px;
+    width: min(92%, 500px);
+    border: 1px solid #d7bd75;
+    border-radius: 14px;
+    background: #071b2ccc;
+    color: #ffe6a0;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.scene {
+    position: relative;
+    z-index: 2;
+    min-height: 540px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 20px;
+}
+
+.tree-area {
+    position: relative;
+    width: 310px;
+    height: 420px;
+}
+
+.tree-art {
+    position: absolute;
+    width: 310px;
+    height: 390px;
+    bottom: 20px;
+    left: 0;
+    overflow: visible;
+    filter: drop-shadow(0 0 9px #087b4b);
+}
+
+.trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 65px;
+    background: linear-gradient(
+        90deg, #60351c, #a66a36, #60351c
+    );
+    border-radius: 5px 5px 8px 8px;
+    z-index: 1;
+}
+
+.top-star {
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 65px;
+    z-index: 5;
+    animation: starGlow 2s infinite alternate;
+}
+
+@keyframes starGlow {
+    0% { color: #ffe45c; text-shadow: 0 0 10px gold; }
+    25% { color: #ff7be5; text-shadow: 0 0 25px pink; }
+    50% { color: #70eaff; text-shadow: 0 0 25px cyan; }
+    75% { color: #a7ff83; text-shadow: 0 0 25px lime; }
+    100% { color: white; text-shadow: 0 0 30px white; }
+}
+
+.decoration {
+    position: absolute;
+    z-index: 6;
+    transform: translate(-50%, -50%);
+    font-size: 27px;
+    animation: appear .5s ease;
+    filter: drop-shadow(0 0 5px white);
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translate(-50%,-50%) scale(0); }
+    to { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+}
+
+.gifts {
+    position: relative;
+    z-index: 7;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    min-height: 65px;
+    margin-top: -4px;
+}
+
+.gift {
+    font-size: 38px;
+    animation: appear .5s ease;
+}
+
+.ground {
+    position: relative;
+    z-index: 1;
+    height: 30px;
+    background: #f1f8f5;
+    border-radius: 50% 50% 0 0;
+}
+
+.controls {
+    position: relative;
+    z-index: 3;
+    margin: 10px auto 40px;
+    width: min(92%, 500px);
+    padding: 20px;
+    border: 1px solid #c8b56e;
+    border-radius: 16px;
+    background: #071b2ce8;
+}
+
+button, select, textarea, input {
+    font: inherit;
+    border-radius: 8px;
+    padding: 11px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: #b52e3b;
+    color: white;
+    margin: 5px;
+}
+
+button:hover { background: #e04a54; }
+
+input, select, textarea {
+    width: 100%;
+    margin: 7px 0;
+    border: 1px solid #b7a66c;
+    background: #f7f4e9;
+    color: #172b2a;
+}
+
+textarea { resize: vertical; min-height: 85px; }
+
+#musicButton {
+    position: fixed;
+    z-index: 20;
+    top: 12px;
+    right: 12px;
+    border: 1px solid gold;
+    border-radius: 50px;
+    background: #102d2b;
+}
+
+#reveal {
+    display: none;
+    position: fixed;
+    z-index: 30;
+    inset: 0;
+    background: #06152cf2;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.reveal-card {
+    width: min(450px, 95%);
+    padding: 30px;
+    border: 2px solid gold;
+    border-radius: 20px;
+    background: linear-gradient(#174b43, #071b2c);
+    box-shadow: 0 0 35px #e6c45a;
+}
+
+.reveal-card h2 { color: #ffe69a; }
+#revealWish { font-size: 21px; line-height: 1.6; }
+
+#entry {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #06152cf5;
+}
+
+.entry-card {
+    width: min(420px, 95%);
+    padding: 30px;
+    border: 2px solid gold;
+    border-radius: 18px;
+    background: #102d38;
+}
+
+.hidden { display: none !important; }
+
+footer {
+    position: relative;
+    z-index: 2;
+    padding: 15px;
+    color: #d8e4dc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky"></div>
+<div class="mountains"></div>
+
+<button id="musicButton" onclick="toggleMusic()">🔊 Âm thanh: Bật</button>
+
+<div id="entry">
+    <div class="entry-card">
+        <h1>🎄 Merry Christmas 🎄</h1>
+        <p>Chào mừng bạn đến với khu vườn Giáng Sinh 2026!</p>
+        <p>Hãy cho mình biết tên của bạn nhé.</p>
+        <input id="visitorName" placeholder="Nhập tên của bạn..." maxlength="35">
+        <button onclick="enterPage()">Bước vào khu vườn ✨</button>
+    </div>
+</div>
+
+<header>
+    <h1>🎄 Christmas Wishes 2026 🎄</h1>
+    <div class="subtitle">Một mùa Giáng Sinh an lành và ấm áp</div>
+</header>
+
+<div id="countdown">Đang tính thời gian...</div>
+
+<div class="scene">
+    <div class="tree-area" id="treeArea">
+        <div class="top-star">★</div>
+        <div class="trunk"></div>
+    </div>
+    <div class="gifts" id="gifts"></div>
+</div>
+
+<div class="controls">
+    <h2>✨ Hãy trang trí cây thông ✨</h2>
+    <p id="welcome"></p>
+
+    <input id="wishName" placeholder="Tên người gửi lời chúc" maxlength="35">
+
+    <select id="decorationType">
+        <option value="🔴">🔴 Quả châu</option>
+        <option value="🧦">🧦 Chiếc tất Giáng Sinh</option>
+        <option value="⭐">⭐ Ngôi sao</option>
+        <option value="🎁">🎁 Hộp quà</option>
+    </select>
+
+    <textarea id="wishText" placeholder="Viết lời chúc Giáng Sinh của bạn..."></textarea>
+
+    <button onclick="addWish()">Gửi lời chúc và trang trí 🎄</button>
+
+    <p id="status"></p>
+</div>
+
+<div id="reveal">
+    <div class="reveal-card">
+        <h2>🎄 Merry Christmas! 🎄</h2>
+        <div id="revealWish"></div>
+        <button onclick="nextWish()">Mở lời chúc tiếp theo ✨</button>
+        <button onclick="closeReveal()">Đóng</button>
+    </div>
+</div>
+
+<footer>Made with Christmas magic ✨ | 2026</footer>
+
+<script>
+
+function createSnow() {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = Math.random() > 0.5 ? "❄" : "•";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (8 + Math.random() * 15) + "px";
+    snow.style.opacity = Math.random();
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 14000);
+}
+setInterval(createSnow, 180);
+
+const christmasTime = new Date("2026-12-24T21:00:00+07:00").getTime();
+
+function updateCountdown() {
+    const now = Date.now();
+    const distance = christmasTime - now;
+
+    if (distance <= 0) {
+        document.getElementById("countdown").textContent =
+            "🎄 Đã đến thời khắc Giáng Sinh! 🎄";
+        revealAllWishes();
+        return;
+    }
+
+    const days = Math.floor(distance / 86400000);
+    const hours = Math.floor((distance % 86400000) / 3600000);
+    const minutes = Math.floor((distance % 3600000) / 60000);
+    const seconds = Math.floor((distance % 60000) / 1000);
+
+    document.getElementById("countdown").textContent =
+        `⏳ Còn ${days} ngày ${hours} giờ ${minutes} phút ${seconds} giây đến Giáng Sinh`;
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+
+let audioContext = null;
+let musicPlaying = false;
+let musicTimer = null;
+
+const melody = [
+    [659, 0.25], [659, 0.25], [659, 0.5],
+    [659, 0.25], [659, 0.25], [659, 0.5],
+    [659, 0.25], [784, 0.25], [523, 0.25],
+    [587, 0.25], [659, 0.75],
+    [698, 0.25], [698, 0.25], [698, 0.25],
+    [698, 0.25], [698, 0.25], [659, 0.25],
+    [659, 0.25], [659, 0.25], [587, 0.25],
+    [587, 0.25], [659, 0.25], [587, 0.5],
+    [784, 0.5]
+];
+
+function playNote(frequency, duration) {
+    if (!audioContext || !musicPlaying) return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "triangle";
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.12, audioContext.currentTime + 0.02
+    );
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001, audioContext.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration + 0.03);
+}
+
+function playMelody() {
+    if (!musicPlaying) return;
+
+    let delay = 0;
+
+    melody.forEach(([frequency, duration]) => {
+        setTimeout(() => {
+            if (musicPlaying) playNote(frequency, duration * 0.9);
+        }, delay * 1000);
+
+        delay += duration;
+    });
+
+    musicTimer = setTimeout(playMelody, delay * 1000 + 150);
+}
+
+async function toggleMusic() {
+    if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    await audioContext.resume();
+
+    musicPlaying = !musicPlaying;
+
+    if (musicPlaying) {
+        playMelody();
+        document.getElementById("musicButton").textContent = "🔊 Âm thanh: Bật";
+    } else {
+        clearTimeout(musicTimer);
+        document.getElementById("musicButton").textContent = "🔇 Âm thanh: Tắt";
+    }
+}
+
+
+let currentName = "";
+
+function enterPage() {
+    const name = document.getElementById("visitorName").value.trim();
+
+    if (!name) {
+        alert("Bạn hãy nhập tên trước nhé!");
+        return;
+    }
+
+    currentName = name;
+    document.getElementById("wishName").value = name;
+    document.getElementById("welcome").textContent =
+        "Chào mừng " + name + " đến với khu vườn Giáng Sinh!";
+
+    document.getElementById("entry").classList.add("hidden");
+
+    if (!musicPlaying) toggleMusic();
+}
+
+
+let wishes = JSON.parse(localStorage.getItem("christmasWishes2026") || "[]");
+
+function saveWishes() {
+    localStorage.setItem("christmasWishes2026", JSON.stringify(wishes));
+}
+
+function addWish() {
+    const name = document.getElementById("wishName").value.trim();
+    const message = document.getElementById("wishText").value.trim();
+    const type = document.getElementById("decorationType").value;
+
+    if (!name || !message) {
+        alert("Bạn hãy nhập tên và lời chúc nhé!");
+        return;
+    }
+
+    const wish = {
+        name: name,
+        message: message,
+        type: type,
+        opened: false
+    };
+
+    wishes.push(wish);
+    saveWishes();
+
+    if (type === "🎁") {
+        const gift = document.createElement("span");
+        gift.className = "gift";
+        gift.textContent = "🎁";
+        gift.title = name;
+        gift.style.position = "relative";
+        gift.style.left = Math.random() * 20 - 10 + "px";
+        document.getElementById("gifts").appendChild(gift);
+    } else {
+        const ornament = document.createElement("span");
+        ornament.className = "decoration";
+        ornament.textContent = type;
+        ornament.title = name;
+
+        const y = 100 + Math.random() * 260;
+        const maxWidth = 145 * (1 - (y - 50) / 400);
+        const x = 155 + (Math.random() * 2 - 1) * maxWidth;
+
+        ornament.style.left = x + "px";
+        ornament.style.top = y + "px";
+
+        document.getElementById("treeArea").appendChild(ornament);
+    }
+
+    const status = document.getElementById("status");
+    status.textContent = "✨ " + name + " đã gửi một món quà Giáng Sinh!";
+
+    document.getElementById("wishText").value = "";
+}
+function restoreDecorations() {
+    wishes.forEach(wish => {
+        if (wish.type === "🎁") {
+            const gift = document.createElement("span");
+            gift.className = "gift";
+            gift.textContent = "🎁";
+            gift.title = wish.name;
+            document.getElementById("gifts").appendChild(gift);
+        } else {
+            const ornament = document.createElement("span");
+            ornament.className = "decoration";
+            ornament.textContent = wish.type;
+            ornament.title = wish.name;
+
+            const y = 100 + Math.random() * 260;
+            const maxWidth = 145 * (1 - (y - 50) / 400);
+            const x = 155 + (Math.random() * 2 - 1) * maxWidth;
+
+            ornament.style.left = x + "px";
+            ornament.style.top = y + "px";
+            document.getElementById("treeArea").appendChild(ornament);
+        }
+    });
+}
+restoreDecorations();
+
+let unopened = [];
+let currentWishIndex = 0;
+
+function revealAllWishes() {
+    unopened = wishes
+        .map((wish, index) => ({ ...wish, originalIndex: index }))
+        .filter(wish => !wish.opened);
+
+    for (let i = unopened.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [unopened[i], unopened[j]] = [unopened[j], unopened[i]];
+    }
+
+    currentWishIndex = 0;
+
+    if (unopened.length > 0) {
+        document.getElementById("reveal").style.display = "flex";
+        showCurrentWish();
+    }
+}
+
+function showCurrentWish() {
+    if (currentWishIndex >= unopened.length) {
+        document.getElementById("revealWish").textContent =
+            "Bạn đã mở hết những lời chúc Giáng Sinh! 🎄";
+        return;
+    }
+
+    const wish = unopened[currentWishIndex];
+
+    document.getElementById("revealWish").textContent =
+        wish.type + " " + wish.name + " gửi lời chúc: " + wish.message;
+}
+
+function nextWish() {
+    if (currentWishIndex < unopened.length) {
+        wishes[unopened[currentWishIndex].originalIndex].opened = true;
+        saveWishes();
+    }
+
+    currentWishIndex++;
+    showCurrentWish();
+}
+
+function closeReveal() {
+    document.getElementById("reveal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
