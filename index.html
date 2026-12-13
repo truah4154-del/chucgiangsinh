@@ -299,7 +299,7 @@ footer {
 
 <button id="musicButton" onclick="toggleMusic()">🔊 Âm thanh: on</button>
 <audio id="christmasMusic" loop preload="auto">
-    <source src="https://zingmp3.vn/album/Jingle-Bells-Single-Abhinav-Gupta/BLBqoVrRBSL.html" type="audio/mpeg">
+    <source src="https://zingmp3.vn/bai-hat/Jingle-Bells-Abhinav-Gupta/KPI2pX5NHBO3.html" type="audio/mpeg">
 </audio>
 
 <div id="entry">
@@ -314,7 +314,7 @@ footer {
 
 <header>
     <h1>🎄 Christmas Wishes 2026 🎄</h1>
-    <div class="subtitle">Một mùa Giáng Sinh an lành và ấm áp</div>
+    <div class="subtitle">Một mùa Giáng Sinh an lành và ấm áp hoặc dâu</div>
 </header>
 
 <div id="countdown">Đang tính thời gian...</div>
@@ -381,14 +381,14 @@ footer {
 
     <select id="decorationType">
         <option value="🔴">🔴 Quả châu</option>
-        <option value="🧦">🧦 Chiếc tất Giáng Sinh</option>
+        <option value="🧦">🧦 tất giáng sinh</option>
         <option value="⭐">⭐ Ngôi sao</option>
         <option value="🎁">🎁 Hộp quà</option>
     </select>
 
     <textarea id="wishText" placeholder="Viết lời chúc Giáng Sinh của bạn..."></textarea>
 
-    <button onclick="addWish()">Gửi lời chúc và trang trí 🎄</button>
+    <button onclick="addWish()">Lời chúc và món trang trí🎄</button>
 
     <p id="status"></p>
 </div>
@@ -397,7 +397,7 @@ footer {
     <div class="reveal-card">
         <h2>🎄 Merry Christmas! 🎄</h2>
         <div id="revealWish"></div>
-        <button onclick="nextWish()">Mở lời chúc tiếp theo ✨</button>
+        <button onclick="nextWish()">Lời chúc tiếp theo ✨</button>
         <button onclick="closeReveal()">Đóng</button>
     </div>
 </div>
@@ -501,7 +501,7 @@ function addWish() {
     const type = document.getElementById("decorationType").value;
 
     if (!name || !message) {
-        alert("Bạn hãy nhập tên và lời chúc nhé!");
+        alert("Nhập tên đi má!!!");
         return;
     }
 
